@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.SAFEHERAI" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/safeher_primary</item>
+        <item name="colorPrimaryDark">@color/safeher_primary_dark</item>
+        <item name="colorSecondary">@color/safeher_accent</item>
+        <item name="android:windowBackground">@color/safeher_bg</item>
+        <item name="colorSurface">@color/safeher_card_bg</item>
+        <item name="colorOnSurface">@color/safeher_text_main</item>
+    </style>
+
+    <style name="Theme.SAFEHERAI" parent="Base.Theme.SAFEHERAI" />
+</resources>
