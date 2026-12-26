@@ -114,9 +114,19 @@
         app:layout_constraintBottom_toBottomOf="parent">
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDownloadProtected"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:backgroundTint="#16A36A"
+            android:text="Download Protected Image"
+            android:textColor="@color/white"
+            app:cornerRadius="14dp" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnViewDetails"
             android:layout_width="match_parent"
             android:layout_height="50dp"
+            android:layout_marginTop="8dp"
             android:backgroundTint="@color/safeher_primary"
             android:text="View Protection Details"
             android:textColor="@color/white"
