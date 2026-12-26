@@ -29,6 +29,12 @@ public interface SupabaseAuthService {
             @Body Map<String, String> body
     );
 
+    @POST("auth/v1/resend")
+    Call<Void> resendConfirmation(
+            @Header("apikey") String apiKey,
+            @Body Map<String, String> body
+    );
+
     @PUT("auth/v1/user")
     Call<Map<String, Object>> updateUser(
             @Header("apikey") String apiKey,

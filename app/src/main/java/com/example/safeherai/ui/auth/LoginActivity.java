@@ -16,6 +16,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 import okhttp3.OkHttpClient;
@@ -48,8 +49,9 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void loginUser() {
-        String email = etEmail.getText() != null ? etEmail.getText().toString().trim() : "";
-        String password = etPassword.getText() != null ? etPassword.getText().toString().trim() : "";
+        String email = etEmail.getText() != null ? etEmail.getText().toString().trim().toLowerCase(Locale.ROOT) : "";
+        // CRITICAL: Never trim or modify the password!
+        String password = etPassword.getText() != null ? etPassword.getText().toString() : "";
 
         if (email.isEmpty() || password.isEmpty()) {
             Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show();
@@ -57,7 +59,7 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+        logging.setLevel(HttpLoggingInterceptor.Level.BASIC);
         OkHttpClient client = new OkHttpClient.Builder().addInterceptor(logging).build();
 
         Retrofit retrofit = new Retrofit.Builder()
@@ -79,7 +81,6 @@ public class LoginActivity extends AppCompatActivity {
                     Map<String, Object> data = response.body();
                     String accessToken = (String) data.get("access_token");
                     
-                    // Extract user email if present in response
                     String userEmail = email;
                     Object userObj = data.get("user");
                     if (userObj instanceof Map) {
@@ -95,13 +96,44 @@ public class LoginActivity extends AppCompatActivity {
                     startActivity(new Intent(LoginActivity.this, MainActivity.class));
                     finish();
                 } else {
-                    Toast.makeText(LoginActivity.this, "Invalid credentials or unverified email", Toast.LENGTH_SHORT).show();
+                    String errorMsg = "Incorrect email or password";
+                    try {
+                        if (response.errorBody() != null) {
+                            String errorStr = response.errorBody().string();
+                            if (errorStr.toLowerCase(Locale.ROOT).contains("not confirmed") || 
+                                errorStr.toLowerCase(Locale.ROOT).contains("email not confirmed")) {
+                                errorMsg = "Please verify your email before signing in.";
+                                // Optionally offer to resend confirmation
+                                resendConfirmationEmail(authService, email);
+                            }
+                        }
+                    } catch (Exception ignored) {}
+                    Toast.makeText(LoginActivity.this, errorMsg, Toast.LENGTH_LONG).show();
                 }
             }
 
             @Override
             public void onFailure(Call<Map<String, Object>> call, Throwable t) {
                 Toast.makeText(LoginActivity.this, "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void resendConfirmationEmail(SupabaseAuthService authService, String email) {
+        Map<String, String> body = new HashMap<>();
+        body.put("email", email);
+        body.put("type", "signup");
+        authService.resendConfirmation(SupabaseConfig.SUPABASE_PUBLISHABLE_KEY, body).enqueue(new Callback<Void>() {
+            @Override
+            public void onResponse(Call<Void> call, Response<Void> response) {
+                if (response.isSuccessful()) {
+                    Toast.makeText(LoginActivity.this, "Confirmation email resent. Please check your inbox.", Toast.LENGTH_LONG).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Void> call, Throwable t) {
+                // Ignore failure on resend toast
             }
         });
     }
