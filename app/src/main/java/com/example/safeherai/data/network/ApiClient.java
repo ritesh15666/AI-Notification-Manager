@@ -10,7 +10,7 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
-    private static final String BASE_URL = "http://10.0.2.2:8000/";
+    public static final String BASE_URL = "https://safeher-ai-backend-flp3.onrender.com/";
     private static Retrofit retrofit = null;
 
     public static ApiService getApiService() {
@@ -19,7 +19,7 @@ public class ApiClient {
 
     public static ApiService getApiService(Context context) {
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-        logging.setLevel(HttpLoggingInterceptor.Level.BODY);
+        logging.setLevel(HttpLoggingInterceptor.Level.BASIC);
 
         OkHttpClient.Builder clientBuilder = new OkHttpClient.Builder()
                 .addInterceptor(logging);

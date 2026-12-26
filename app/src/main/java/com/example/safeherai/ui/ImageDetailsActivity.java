@@ -90,7 +90,7 @@ public class ImageDetailsActivity extends AppCompatActivity {
         tvDetailSha.setText("SHA-256: " + img.getSha256Hash());
         tvDetailPhash.setText("Perceptual Hash: " + img.getPerceptualHash());
 
-        String imageUrl = "http://10.0.2.2:8000" + img.getProtectedImageUrl();
+        String imageUrl = com.example.safeherai.data.network.ApiClient.BASE_URL.replaceAll("/$", "") + img.getProtectedImageUrl();
         Glide.with(this).load(imageUrl).into(ivDetailPreview);
     }
 }

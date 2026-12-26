@@ -47,7 +47,7 @@ public class ProtectedImagesAdapter extends RecyclerView.Adapter<ProtectedImages
         holder.tvProtectionDate.setText("ID: " + image.getProtectionId().substring(0, 8) + "...");
         holder.tvStatus.setText("Status: " + image.getWatermarkStatus());
 
-        String imageUrl = "http://10.0.2.2:8000" + image.getProtectedImageUrl();
+        String imageUrl = com.example.safeherai.data.network.ApiClient.BASE_URL.replaceAll("/$", "") + image.getProtectedImageUrl();
         Glide.with(holder.itemView.getContext())
                 .load(imageUrl)
                 .into(holder.ivThumbnail);

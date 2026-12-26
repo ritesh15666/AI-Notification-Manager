@@ -34,7 +34,7 @@ public class ProtectionSuccessActivity extends AppCompatActivity {
         MaterialButton btnViewDetails = findViewById(R.id.btnViewDetails);
         MaterialButton btnProtectAnother = findViewById(R.id.btnProtectAnother);
 
-        String imageUrl = "http://10.0.2.2:8000" + protectedImage.getProtectedImageUrl();
+        String imageUrl = com.example.safeherai.data.network.ApiClient.BASE_URL.replaceAll("/$", "") + protectedImage.getProtectedImageUrl();
         Glide.with(this).load(imageUrl).into(ivProtectedPreview);
 
         tvProtectionId.setText("Protection ID: " + protectedImage.getProtectionId());
