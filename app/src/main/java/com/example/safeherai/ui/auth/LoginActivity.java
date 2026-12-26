@@ -58,6 +58,19 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
+        // Temporary static login for testing when demo mode is enabled
+        if (SupabaseConfig.DEMO_LOGIN_ENABLED) {
+            if (email.equals("user@gmail.com") && password.equals("User@123")) {
+                tokenManager.saveAuthToken("demo-token-session", "User@gmail.com", "Demo User");
+                Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(LoginActivity.this, MainActivity.class));
+                finish();
+            } else {
+                Toast.makeText(this, "Invalid email or password.", Toast.LENGTH_SHORT).show();
+            }
+            return;
+        }
+
         HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
         logging.setLevel(HttpLoggingInterceptor.Level.BASIC);
         OkHttpClient client = new OkHttpClient.Builder().addInterceptor(logging).build();
@@ -103,7 +116,6 @@ public class LoginActivity extends AppCompatActivity {
                             if (errorStr.toLowerCase(Locale.ROOT).contains("not confirmed") || 
                                 errorStr.toLowerCase(Locale.ROOT).contains("email not confirmed")) {
                                 errorMsg = "Please verify your email before signing in.";
-                                // Optionally offer to resend confirmation
                                 resendConfirmationEmail(authService, email);
                             }
                         }

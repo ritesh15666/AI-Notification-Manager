@@ -48,6 +48,11 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void registerUser() {
+        if (SupabaseConfig.DEMO_LOGIN_ENABLED) {
+            Toast.makeText(this, "Registration is disabled in demo mode.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         String fullName = etFullName.getText() != null ? etFullName.getText().toString().trim() : "";
         String email = etEmail.getText() != null ? etEmail.getText().toString().trim().toLowerCase(Locale.ROOT) : "";
         // CRITICAL: Never trim or modify the password!
