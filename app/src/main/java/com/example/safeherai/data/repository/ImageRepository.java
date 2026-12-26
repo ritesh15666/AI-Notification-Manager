@@ -1,5 +1,7 @@
 package com.example.safeherai.data.repository;
 
+import android.content.Context;
+
 import com.example.safeherai.data.model.ProtectedImage;
 import com.example.safeherai.data.model.VerifyResult;
 import com.example.safeherai.data.network.ApiClient;
@@ -18,8 +20,8 @@ import retrofit2.Response;
 public class ImageRepository {
     private final ApiService apiService;
 
-    public ImageRepository() {
-        apiService = ApiClient.getApiService();
+    public ImageRepository(Context context) {
+        apiService = ApiClient.getApiService(context);
     }
 
     public interface RepositoryCallback<T> {

@@ -1,8 +1,11 @@
 package com.example.safeherai.ui.viewmodel;
 
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
 import com.example.safeherai.data.model.ProtectedImage;
 import com.example.safeherai.data.model.VerifyResult;
@@ -11,8 +14,13 @@ import com.example.safeherai.data.repository.ImageRepository;
 import java.io.File;
 import java.util.List;
 
-public class ProtectionViewModel extends ViewModel {
-    private final ImageRepository repository = new ImageRepository();
+public class ProtectionViewModel extends AndroidViewModel {
+    private final ImageRepository repository;
+
+    public ProtectionViewModel(@NonNull Application application) {
+        super(application);
+        repository = new ImageRepository(application);
+    }
 
     private final MutableLiveData<List<ProtectedImage>> _imageList = new MutableLiveData<>();
     public LiveData<List<ProtectedImage>> imageList = _imageList;
