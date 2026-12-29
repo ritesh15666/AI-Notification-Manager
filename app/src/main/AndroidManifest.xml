@@ -109,6 +109,18 @@
             android:name=".ui.safetysystem.EmergencyHistoryActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.DetectionHistoryActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.DetectionDetailsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.NotificationSettingsActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

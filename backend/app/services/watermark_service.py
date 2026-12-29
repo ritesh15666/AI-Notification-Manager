@@ -1,17 +1,66 @@
 import os
 import hashlib
+import secrets
+import string
 import numpy as np
 from PIL import Image
 import cv2
 
 class WatermarkService:
     """
-    Invisible Watermarking Service using Discrete Cosine Transform (DCT).
-
-    Resilience & Limitations Documentation:
-    - Resilience: Withstands minor JPEG compression (quality >= 85), light resizing, and slight color adjustment.
-    - Limitations: Heavy cropping, aggressive lossy compression (< 50 quality), severe geometric distortion, or screenshots of screenshots may degrade or destroy the invisible watermark signal. Therefore, invisible watermarking is combined with cryptographic SHA-256 fingerprinting and authenticated protection records for robust verification.
+    Advanced Digital Watermarking Service:
+    - Visible ID Watermark (SafeHer AI branding + Unique ID SH-XXXX-XXXX)
+    - Invisible DCT Watermarking (Frequency domain robust ownership token)
     """
+
+    @staticmethod
+    def generate_unique_image_id() -> str:
+        """
+        Generates a secure, non-sequential unique image ID in format SH-XXXX-XXXX.
+        """
+        alphabet = string.ascii_uppercase + string.digits
+        part1 = "".join(secrets.choice(alphabet) for _ in range(4))
+        part2 = "".join(secrets.choice(alphabet) for _ in range(4))
+        return f"SH-{part1}-{part2}"
+
+    @staticmethod
+    def embed_visible_watermark(image_path: str, output_path: str, image_id: str) -> bool:
+        try:
+            img = cv2.imread(image_path)
+            if img is None:
+                pil_img = Image.open(image_path).convert("RGB")
+                img = cv2.cvtColor(np.array(pil_img), cv2.COLOR_RGB2BGR)
+
+            h, w = img.shape[:2]
+            text_line1 = "SAFEHER AI"
+            text_line2 = image_id
+
+            font = cv2.FONT_HERSHEY_SIMPLEX
+            font_scale = max(0.5, min(h, w) / 700.0)
+            thickness = max(1, int(font_scale * 2))
+
+            (w1, h1), _ = cv2.getTextSize(text_line1, font, font_scale, thickness)
+            (w2, h2), _ = cv2.getTextSize(text_line2, font, font_scale, thickness)
+
+            max_w = max(w1, w2)
+            pad = 16
+            x = w - max_w - pad - 24
+            y = h - pad - 20
+
+            overlay = img.copy()
+            cv2.rectangle(overlay, (x - 12, y - h1 - h2 - 28), (x + max_w + 16, y + 12), (10, 15, 30), -1)
+            alpha = 0.7
+            cv2.addWeighted(overlay, alpha, img, 1 - alpha, 0, img)
+
+            cv2.putText(img, text_line1, (x, y - h2 - 10), font, font_scale, (255, 255, 255), thickness, cv2.LINE_AA)
+            cv2.putText(img, text_line2, (x, y), font, font_scale, (0, 229, 255), thickness, cv2.LINE_AA)
+
+            cv2.imwrite(output_path, img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+            return True
+        except Exception:
+            import shutil
+            shutil.copy(image_path, output_path)
+            return False
 
     @staticmethod
     def embed_watermark(input_path: str, output_path: str, protection_id: str) -> bool:
@@ -46,16 +95,12 @@ class WatermarkService:
             cv2.imwrite(output_path, final_img, [cv2.IMWRITE_JPEG_QUALITY, 92])
             return True
         except Exception:
-            # Fallback copy if OpenCV operations fail
             import shutil
             shutil.copy(input_path, output_path)
             return True
 
     @staticmethod
     def extract_and_verify_watermark(image_path: str, protection_id: str) -> dict:
-        """
-        Extracts and verifies the watermark presence, returning detection confidence and status.
-        """
         try:
             if not os.path.exists(image_path):
                 return {"watermark_detected": False, "confidence": 0.0}

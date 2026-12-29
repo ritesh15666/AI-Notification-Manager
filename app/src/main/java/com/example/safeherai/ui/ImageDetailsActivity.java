@@ -84,11 +84,16 @@ public class ImageDetailsActivity extends AppCompatActivity {
     private void bindData(ProtectedImage img) {
         if (img == null) return;
         tvDetailFilename.setText("File: " + img.getOriginalFilename());
-        tvDetailId.setText("Protection ID: " + img.getProtectionId());
-        tvDetailDate.setText("Protected On: " + img.getCreatedAt());
-        tvDetailWatermark.setText("Watermark Status: " + img.getWatermarkStatus());
-        tvDetailSha.setText("SHA-256: " + img.getSha256Hash());
-        tvDetailPhash.setText("Perceptual Hash: " + img.getPerceptualHash());
+        String displayId = img.getImageId() != null ? img.getImageId() : "SH-XXXX-XXXX";
+        tvDetailId.setText("Unique Image ID: " + displayId + "\nProtection UUID: " + img.getProtectionId());
+        tvDetailDate.setText("Protected On: " + img.getCreatedAt() + " | Status: " + img.getProtectionStatus());
+        tvDetailWatermark.setText("Watermark Status: " + img.getWatermarkStatus() + " (Version: " + img.getWatermarkVersion() + ")");
+        
+        String origSha = img.getOriginalSha256() != null ? img.getOriginalSha256() : "N/A";
+        tvDetailSha.setText("Original SHA-256: " + origSha + "\nProtected SHA-256: " + img.getSha256Hash());
+        
+        String origPhash = img.getOriginalPhash() != null ? img.getOriginalPhash() : "N/A";
+        tvDetailPhash.setText("Original pHash: " + origPhash + "\nProtected pHash: " + img.getPerceptualHash());
 
         String imageUrl = com.example.safeherai.data.network.ApiClient.BASE_URL.replaceAll("/$", "") + img.getProtectedImageUrl();
         Glide.with(this).load(imageUrl).into(ivDetailPreview);

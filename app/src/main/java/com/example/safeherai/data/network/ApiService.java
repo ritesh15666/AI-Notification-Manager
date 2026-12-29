@@ -1,5 +1,6 @@
 package com.example.safeherai.data.network;
 
+import com.example.safeherai.data.model.ImageMatch;
 import com.example.safeherai.data.model.ProtectedImage;
 import com.example.safeherai.data.model.VerifyResult;
 
@@ -55,6 +56,17 @@ public interface ApiService {
 
     @DELETE("api/v1/images/{protection_id}")
     Call<Void> deleteImage(
+            @Path("protection_id") String protectionId
+    );
+
+    // Monitoring & Matches
+    @GET("api/v1/images/{protection_id}/matches")
+    Call<List<ImageMatch>> getImageMatches(
+            @Path("protection_id") String protectionId
+    );
+
+    @POST("api/v1/images/{protection_id}/scan")
+    Call<Map<String, Object>> scanImageMatches(
             @Path("protection_id") String protectionId
     );
 

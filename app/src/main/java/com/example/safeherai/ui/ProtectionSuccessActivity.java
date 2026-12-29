@@ -43,18 +43,19 @@ public class ProtectionSuccessActivity extends AppCompatActivity {
         String imageUrl = ApiClient.BASE_URL.replaceAll("/$", "") + protectedImage.getProtectedImageUrl();
         Glide.with(this).load(imageUrl).into(ivProtectedPreview);
 
-        tvProtectionId.setText("Protection ID: " + protectedImage.getProtectionId());
-        tvWatermarkStatus.setText("Watermark Status: " + protectedImage.getWatermarkStatus());
-        tvFingerprintStatus.setText("SHA-256: " + protectedImage.getSha256Hash().substring(0, 16) + "...");
+        String displayId = protectedImage.getImageId() != null ? protectedImage.getImageId() : "SH-XXXX-XXXX";
+        tvProtectionId.setText("Unique Image ID: " + displayId);
+        tvWatermarkStatus.setText("Watermark Status: " + protectedImage.getWatermarkStatus() + " (Visible & Invisible)");
+        tvFingerprintStatus.setText("Protected SHA-256: " + protectedImage.getSha256Hash().substring(0, 16) + "...\npHash: " + protectedImage.getPerceptualHash());
 
         btnDownloadProtected.setOnClickListener(v -> {
             try {
                 String downloadUrl = ApiClient.BASE_URL.replaceAll("/$", "") + protectedImage.getProtectedImageUrl();
                 DownloadManager.Request request = new DownloadManager.Request(Uri.parse(downloadUrl));
-                request.setTitle("Protected Image (" + protectedImage.getProtectionId().substring(0, 8) + ")");
+                request.setTitle("Protected Image (" + displayId + ")");
                 request.setDescription("Downloading SafeHer AI Protected Image...");
                 request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "SafeHer_" + protectedImage.getProtectionId() + ".jpg");
+                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "SafeHer_" + displayId + ".jpg");
 
                 DownloadManager downloadManager = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
                 if (downloadManager != null) {
