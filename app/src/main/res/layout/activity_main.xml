@@ -11,9 +11,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/safeher_card_bg"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="16dp"
-        android:gravity="center_vertical"
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
@@ -30,21 +30,23 @@
                 android:textSize="12sp" />
 
             <TextView
+                android:id="@+id/tvUserGreeting"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="SafeHer AI Guard"
+                android:text="SafeHer AI User"
                 android:textColor="@color/safeher_text_main"
                 android:textSize="18sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
         <ImageView
+            android:id="@+id/ivNotificationBell"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="@drawable/bg_circle_cyan"
+            android:contentDescription="Notifications"
             android:padding="8dp"
-            android:src="@android:drawable/ic_menu_my_calendar"
-            android:contentDescription="Profile" />
+            android:src="@android:drawable/ic_menu_agenda" />
     </LinearLayout>
 
     <ScrollView
@@ -59,11 +61,11 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Main Heading Card / Upload Banner -->
+            <!-- Emergency SOS Card -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/safeher_primary"
+                app:cardBackgroundColor="@color/safeher_error"
                 app:cardCornerRadius="16dp"
                 app:cardElevation="4dp">
 
@@ -71,23 +73,130 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="24dp">
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Protect Your Images"
+                        android:text="EMERGENCY SOS"
                         android:textColor="@color/white"
-                        android:textSize="22sp"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="Secure your digital content with invisible watermarking and cryptographic ownership fingerprints."
+                        android:layout_marginTop="4dp"
+                        android:text="Instantly alert trusted emergency contacts with your live GPS location and distress signal."
+                        android:textColor="#FEE2E2"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTriggerSos"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="16dp"
+                        android:backgroundTint="@color/white"
+                        android:text="TRIGGER EMERGENCY SOS"
+                        android:textColor="@color/safeher_error"
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Voice Alert Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/safeher_card_bg"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Voice Alert &amp; Recorder"
+                        android:textColor="@color/safeher_text_main"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Record a distress voice message to dispatch to trusted contacts."
+                        android:textColor="@color/safeher_text_secondary"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRecordVoice"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            android:backgroundTint="@color/safeher_primary"
+                            android:text="Record Voice"
+                            android:textColor="@color/white"
+                            app:cornerRadius="10dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPlayOrSend"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:text="Send to Contacts"
+                            android:textColor="@color/safeher_primary"
+                            app:cornerRadius="10dp"
+                            app:strokeColor="@color/safeher_primary" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Image Protection Banner -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/safeher_primary"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Protect Your Digital Images"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Embed invisible watermarks &amp; unique IDs (SH-XXXX-XXXX) to prevent misuse."
                         android:textColor="#E0E7FF"
-                        android:textSize="14sp" />
+                        android:textSize="13sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnChooseImage"
@@ -95,117 +204,42 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:backgroundTint="@color/white"
-                        android:text="Choose Image"
+                        android:text="Protect New Image"
                         android:textColor="@color/safeher_primary"
-                        app:cornerRadius="12dp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Statistics Section -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="Protection Statistics"
-                android:textColor="@color/safeher_text_main"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
+            <!-- Quick Shortcuts -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="16dp"
                 android:orientation="horizontal">
 
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnViewMyImages"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="50dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="8dp"
-                    app:cardBackgroundColor="@color/safeher_card_bg"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp">
+                    android:layout_marginEnd="6dp"
+                    android:text="My Images"
+                    android:textColor="@color/safeher_primary"
+                    app:strokeColor="@color/safeher_primary" />
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Protected"
-                            android:textColor="@color/safeher_text_secondary"
-                            android:textSize="12sp" />
-
-                        <TextView
-                            android:id="@+id/tvProtectedCount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="12"
-                            android:textColor="@color/safeher_primary"
-                            android:textSize="24sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-                <androidx.cardview.widget.CardView
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrustedContacts"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="50dp"
                     android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    app:cardBackgroundColor="@color/safeher_card_bg"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Security Status"
-                            android:textColor="@color/safeher_text_secondary"
-                            android:textSize="12sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Active"
-                            android:textColor="@color/safeher_success"
-                            android:textSize="24sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                    android:layout_marginStart="6dp"
+                    android:text="Contacts"
+                    android:textColor="@color/safeher_primary"
+                    app:strokeColor="@color/safeher_primary" />
             </LinearLayout>
-
-            <!-- Quick Action / My Images Shortcut -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnViewMyImages"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="View Protected Images Gallery"
-                android:textColor="@color/safeher_primary"
-                app:strokeColor="@color/safeher_primary" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnVerifyImageDashboard"
-                style="@style/Widget.Material3.Button.ElevatedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Verify Image Authenticity"
-                android:backgroundTint="@color/safeher_primary"
-                android:textColor="@color/white" />
 
         </LinearLayout>
     </ScrollView>

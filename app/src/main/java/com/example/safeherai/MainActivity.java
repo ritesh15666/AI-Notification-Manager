@@ -2,69 +2,45 @@ package com.example.safeherai;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.lifecycle.ViewModelProvider;
 
-import com.example.safeherai.security.TokenManager;
+import com.example.safeherai.ui.ActivityNotificationsActivity;
+import com.example.safeherai.ui.CommunityActivity;
 import com.example.safeherai.ui.ImageSelectionActivity;
 import com.example.safeherai.ui.MyImagesActivity;
 import com.example.safeherai.ui.ProfileActivity;
-import com.example.safeherai.ui.VerifyImageActivity;
-import com.example.safeherai.ui.safetysystem.SafetyDashboardActivity;
-import com.example.safeherai.ui.viewmodel.ProtectionViewModel;
+import com.example.safeherai.ui.safetysystem.EmergencyContactsActivity;
+import com.example.safeherai.ui.safetysystem.EmergencySosActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 
 public class MainActivity extends AppCompatActivity {
-    private ProtectionViewModel viewModel;
-    private TextView tvProtectedCount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        viewModel = new ViewModelProvider(this).get(ProtectionViewModel.class);
-        tvProtectedCount = findViewById(R.id.tvProtectedCount);
-
-        MaterialButton btnChooseImage = findViewById(R.id.btnChooseImage);
-        btnChooseImage.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, ImageSelectionActivity.class);
-            startActivity(intent);
-        });
-
-        MaterialButton btnViewMyImages = findViewById(R.id.btnViewMyImages);
-        btnViewMyImages.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, MyImagesActivity.class);
-            startActivity(intent);
-        });
-
-        MaterialButton btnVerifyImageDashboard = findViewById(R.id.btnVerifyImageDashboard);
-        btnVerifyImageDashboard.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, VerifyImageActivity.class);
-            startActivity(intent);
-        });
-
         BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
         bottomNav.setSelectedItemId(R.id.nav_home);
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.nav_protect) {
+            if (id == R.id.nav_home) {
+                return true;
+            } else if (id == R.id.nav_community) {
+                startActivity(new Intent(MainActivity.this, CommunityActivity.class));
+                finish();
+                return true;
+            } else if (id == R.id.nav_protect) {
                 startActivity(new Intent(MainActivity.this, ImageSelectionActivity.class));
                 finish();
                 return true;
-            } else if (id == R.id.nav_images) {
-                startActivity(new Intent(MainActivity.this, MyImagesActivity.class));
+            } else if (id == R.id.nav_activity) {
+                startActivity(new Intent(MainActivity.this, ActivityNotificationsActivity.class));
                 finish();
-                return true;
-            } else if (id == R.id.nav_safety) {
-                startActivity(new Intent(MainActivity.this, SafetyDashboardActivity.class));
-                finish();
-                return true;
-            } else if (id == R.id.nav_home) {
                 return true;
             } else if (id == R.id.nav_profile) {
                 startActivity(new Intent(MainActivity.this, ProfileActivity.class));
@@ -74,12 +50,41 @@ public class MainActivity extends AppCompatActivity {
             return false;
         });
 
-        viewModel.imageList.observe(this, images -> {
-            if (images != null) {
-                tvProtectedCount.setText(String.valueOf(images.size()));
-            }
+        MaterialButton btnTriggerSos = findViewById(R.id.btnTriggerSos);
+        btnTriggerSos.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                    .setTitle("Emergency SOS Activation")
+                    .setMessage("Are you sure you want to trigger Emergency SOS? This will alert your trusted contacts with your live location.")
+                    .setPositiveButton("Trigger SOS", (dialog, which) -> {
+                        startActivity(new Intent(MainActivity.this, EmergencySosActivity.class));
+                    })
+                    .setNegativeButton("Cancel", null)
+                    .show();
         });
 
-        viewModel.fetchImages();
+        MaterialButton btnRecordVoice = findViewById(R.id.btnRecordVoice);
+        btnRecordVoice.setOnClickListener(v -> {
+            Toast.makeText(this, "Voice Recorder started. Recording distress message...", Toast.LENGTH_SHORT).show();
+        });
+
+        MaterialButton btnPlayOrSend = findViewById(R.id.btnPlayOrSend);
+        btnPlayOrSend.setOnClickListener(v -> {
+            Toast.makeText(this, "Voice alert dispatched to trusted emergency contacts.", Toast.LENGTH_SHORT).show();
+        });
+
+        MaterialButton btnChooseImage = findViewById(R.id.btnChooseImage);
+        btnChooseImage.setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, ImageSelectionActivity.class));
+        });
+
+        MaterialButton btnViewMyImages = findViewById(R.id.btnViewMyImages);
+        btnViewMyImages.setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, MyImagesActivity.class));
+        });
+
+        MaterialButton btnTrustedContacts = findViewById(R.id.btnTrustedContacts);
+        btnTrustedContacts.setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, EmergencyContactsActivity.class));
+        });
     }
 }

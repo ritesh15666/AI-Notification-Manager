@@ -5,17 +5,17 @@
         android:icon="@android:drawable/ic_menu_compass"
         android:title="Home" />
     <item
+        android:id="@+id/nav_community"
+        android:icon="@android:drawable/ic_menu_share"
+        android:title="Community" />
+    <item
         android:id="@+id/nav_protect"
         android:icon="@android:drawable/ic_menu_camera"
         android:title="Protect" />
     <item
-        android:id="@+id/nav_images"
-        android:icon="@android:drawable/ic_menu_gallery"
-        android:title="My Images" />
-    <item
-        android:id="@+id/nav_safety"
-        android:icon="@android:drawable/ic_menu_call"
-        android:title="Safety" />
+        android:id="@+id/nav_activity"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="Activity" />
     <item
         android:id="@+id/nav_profile"
         android:icon="@android:drawable/ic_menu_manage"

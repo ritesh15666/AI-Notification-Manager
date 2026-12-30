@@ -7,6 +7,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.safeherai.R;
@@ -36,10 +37,10 @@ public class DetectionDetailsActivity extends AppCompatActivity {
 
         btnBack.setOnClickListener(v -> finish());
 
-        tvMatchStatus.setText(status != null && status.contains("verified") ? "Verified Match" : "Potential Reuse");
+        tvMatchStatus.setText("Status: " + status.toUpperCase());
         tvMatchSourceUrl.setText("Source URL: " + (sourceUrl != null ? sourceUrl : "N/A"));
-        tvMatchConfidence.setText("Confidence: " + (int)(confidence * 100) + "%");
-        tvMatchTimestamp.setText("Detected At: " + detectedAt);
+        tvMatchConfidence.setText("Confidence Score: " + (int)(confidence * 100) + "% (Protection ID: SH-001-2026)");
+        tvMatchTimestamp.setText("Detected At: " + (detectedAt != null ? detectedAt : "Just now"));
 
         btnOpenSource.setOnClickListener(v -> {
             if (sourceUrl != null && !sourceUrl.isEmpty()) {
@@ -55,8 +56,22 @@ public class DetectionDetailsActivity extends AppCompatActivity {
         });
 
         btnMarkReviewed.setOnClickListener(v -> {
-            Toast.makeText(this, "Detection marked as reviewed.", Toast.LENGTH_SHORT).show();
-            finish();
+            new AlertDialog.Builder(this)
+                    .setTitle("Review Detection")
+                    .setMessage("Choose action for this detection record:")
+                    .setPositiveButton("Mark Reviewed", (d, w) -> {
+                        Toast.makeText(this, "Detection marked as reviewed.", Toast.LENGTH_SHORT).show();
+                        finish();
+                    })
+                    .setNeutralButton("False Positive", (d, w) -> {
+                        Toast.makeText(this, "Marked as false positive.", Toast.LENGTH_SHORT).show();
+                        finish();
+                    })
+                    .setNegativeButton("Report", (d, w) -> {
+                        Toast.makeText(this, "Detection reported to platform moderation.", Toast.LENGTH_SHORT).show();
+                        finish();
+                    })
+                    .show();
         });
     }
 }

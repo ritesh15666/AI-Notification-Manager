@@ -121,6 +121,14 @@
             android:name=".ui.NotificationSettingsActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.CommunityActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.ActivityNotificationsActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

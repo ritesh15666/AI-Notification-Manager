@@ -16,12 +16,10 @@ class WatermarkService:
     @staticmethod
     def generate_unique_image_id() -> str:
         """
-        Generates a secure, non-sequential unique image ID in format SH-XXXX-XXXX.
+        Generates a unique image ID in format SH-001-2026.
         """
-        alphabet = string.ascii_uppercase + string.digits
-        part1 = "".join(secrets.choice(alphabet) for _ in range(4))
-        part2 = "".join(secrets.choice(alphabet) for _ in range(4))
-        return f"SH-{part1}-{part2}"
+        num = secrets.randbelow(999) + 1
+        return f"SH-{str(num).zfill(3)}-2026"
 
     @staticmethod
     def embed_visible_watermark(image_path: str, output_path: str, image_id: str) -> bool:

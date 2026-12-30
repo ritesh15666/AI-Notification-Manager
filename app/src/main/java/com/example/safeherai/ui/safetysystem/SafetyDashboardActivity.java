@@ -7,8 +7,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.safeherai.MainActivity;
 import com.example.safeherai.R;
+import com.example.safeherai.ui.ActivityNotificationsActivity;
+import com.example.safeherai.ui.CommunityActivity;
 import com.example.safeherai.ui.ImageSelectionActivity;
-import com.example.safeherai.ui.MyImagesActivity;
+import com.example.safeherai.ui.ProfileActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 
@@ -36,25 +38,28 @@ public class SafetyDashboardActivity extends AppCompatActivity {
         });
 
         BottomNavigationView bottomNav = findViewById(R.id.bottomNav);
-        bottomNav.setSelectedItemId(R.id.nav_safety);
+        bottomNav.setSelectedItemId(R.id.nav_home);
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             if (id == R.id.nav_home) {
                 startActivity(new Intent(this, MainActivity.class));
                 finish();
                 return true;
+            } else if (id == R.id.nav_community) {
+                startActivity(new Intent(this, CommunityActivity.class));
+                finish();
+                return true;
             } else if (id == R.id.nav_protect) {
                 startActivity(new Intent(this, ImageSelectionActivity.class));
                 finish();
                 return true;
-            } else if (id == R.id.nav_images) {
-                startActivity(new Intent(this, MyImagesActivity.class));
+            } else if (id == R.id.nav_activity) {
+                startActivity(new Intent(this, ActivityNotificationsActivity.class));
                 finish();
                 return true;
-            } else if (id == R.id.nav_safety) {
-                return true;
             } else if (id == R.id.nav_profile) {
-                // Profile tab or activity
+                startActivity(new Intent(this, ProfileActivity.class));
+                finish();
                 return true;
             }
             return false;

@@ -3,16 +3,17 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- SafeHer AI Brand Palette -->
+    <!-- SafeHer AI Professional Design System Palette -->
     <color name="safeher_bg">#F7F9FC</color>
-    <color name="safeher_primary">#315BFF</color>
-    <color name="safeher_primary_dark">#2242CC</color>
-    <color name="safeher_navy">#101A35</color>
-    <color name="safeher_accent">#36C5F0</color>
-    <color name="safeher_success">#16A875</color>
-    <color name="safeher_error">#E5484D</color>
-    <color name="safeher_text_main">#172033</color>
-    <color name="safeher_text_secondary">#758099</color>
+    <color name="safeher_primary">#2563EB</color>
+    <color name="safeher_primary_dark">#163B72</color>
+    <color name="safeher_light_blue">#EFF6FF</color>
+    <color name="safeher_navy">#163B72</color>
+    <color name="safeher_accent">#2563EB</color>
+    <color name="safeher_success">#16A36A</color>
+    <color name="safeher_error">#DC3545</color>
+    <color name="safeher_text_main">#172B4D</color>
+    <color name="safeher_text_secondary">#718096</color>
     <color name="safeher_card_bg">#FFFFFF</color>
-    <color name="safeher_divider">#E2E8F0</color>
+    <color name="safeher_divider">#E5EAF2</color>
 </resources>
